@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian Plugin"
+  short_description: "Build, test, release and list Obsidian plugins"
+  default_prompt: "Use $obsidian-plugin to build, test, release or prepare the community listing for this Obsidian plugin."
