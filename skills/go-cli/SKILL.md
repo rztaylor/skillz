@@ -15,33 +15,11 @@ existing skills rather than replacing them.
 
 ## Project Facts
 
-Before relying on repo-specific CLI conventions, package boundaries,
-validation commands, documentation locations, release policy, or safety rules,
-read:
-
-1. `AGENTS.md`
-2. `.agents/facts/go-cli.md`
-3. `.agents/facts/cli.md` and `.agents/facts/cli-ux.md`
-4. `.agents/facts/go.md`, `.agents/facts/testing.md`, and
-   `.agents/facts/architecture.md` when implementation boundaries or tests
-   matter
-5. `.agents/facts/docs.md` and `.agents/facts/release.md` when user-facing
-   command behavior, documented usage, changelog policy, or release impact
-   matters
-6. repository structure, scripts, package files, docs, and CI config when facts
-   are missing
-
-If a Go CLI convention is repeatedly useful, propose adding it to
-`.agents/facts/go-cli.md`, `.agents/facts/cli.md`, `.agents/facts/go.md`, or
-the relevant shared fact file.
-
-If CLI, config, validation, safety, documentation, release, or package-boundary
-policy is missing from both facts and established repository structure, do not
-invent it. Ask to run `repo-setup` or create the relevant fact file first.
-
-Missing facts do not block the self-contained documentation defaults in
-`document-code-boundaries`; they do not decide the implementation boundary,
-but they do require the discovered or chosen boundary to be documented.
+Read `AGENTS.md`, then whichever of these cover the change:
+`.agents/facts/go-cli.md`, `cli.md`, `cli-ux.md`, `go.md`, `testing.md`, and
+`architecture.md`; add `docs.md` and `release.md` when user-facing behavior
+changes. If a needed policy is in neither the facts nor the repository, ask
+instead of inventing one.
 
 ## Coordinated Skills
 
@@ -56,8 +34,8 @@ When this skill is active, also read and apply these skills when available:
   fixtures, fake dependencies, and validation commands
 - `docs-maintainer` when command behavior, flags, config, local-server
   behavior, output formats, changelog policy, or documented usage changes
-- `document-code-boundaries` plus its Go reference for concise mandatory
-  `doc.go` files, package ownership discovery, and boundary updates
+- `document-code-boundaries` plus its Go reference when a package is
+  added or its ownership changes
 
 Do not duplicate detailed rules from those skills here. Use this skill to make
 sure the right workflow is assembled for Go CLI work.
@@ -68,7 +46,7 @@ sure the right workflow is assembled for Go CLI work.
    change, output change, destructive action, startup wiring, refactor, or
    test-only coverage.
 2. Read the existing CLI entrypoint, command routing, config loading, every
-   touched package's required `doc.go`, candidate owner packages' `doc.go`
+   touched package's `doc.go` when it has one, candidate owner packages' `doc.go`
    files, validation scripts, and user-facing docs that describe the touched
    behavior.
 3. Define the package boundary before editing:
@@ -88,7 +66,7 @@ sure the right workflow is assembled for Go CLI work.
 6. Update tests and docs in the same change when the user-facing CLI contract
    changes.
 7. Create or update affected `doc.go` files in the same change when packages
-   are added, touched without one, or change responsibility.
+   are added or change responsibility.
 
 ## Go CLI Design Rules
 
@@ -134,6 +112,4 @@ support boundaries:
 
 - update the relevant user, developer, reference, or release docs declared in
   project facts
-- add a curated changelog entry when project facts declare a changelog policy
-- state why no docs or changelog update is needed when no relevant behavior
-  changed, no docs location exists, or no changelog policy is declared
+- update the changelog when the project keeps one

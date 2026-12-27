@@ -93,10 +93,13 @@ repository:
    are missing
 
 The skill should use facts for durable project policy and use repository
-evidence for the current task. If a missing fact becomes repeatedly useful, the
-skill should propose adding it to the target project's `.agents/facts/`
-directory. If the missing fact blocks safe work, the skill should ask to run
-`repo-setup` or create the relevant fact file before continuing.
+evidence for the current task. Keep this part to a few lines: name the facts the
+skill needs and say to ask when a needed policy is missing. `repo-setup` owns
+proposing and creating facts, so other skills do not repeat that.
+
+Mention other skills freely, but make one mandatory only when the work cannot be
+done without it. `ticket-implementation` is the skill that assembles others for a
+ticket; chains of required skills repeat checks and slow every change down.
 
 ## Project Facts
 
@@ -137,8 +140,6 @@ branch names, old migration notes, and one-off task commentary out of
   project's layout or private tooling.
 - When facts are missing, infer carefully from the target repository and record
   the gap. Do not invent policy.
-- When a skill repeatedly discovers the same project detail, propose capturing
-  it in `.agents/facts/<skill-name>.md` or the relevant shared fact file.
 - Keep examples generic. Use placeholders such as `<project>`, `<package>`, or
   `<validation-command>` when a concrete project value would leak into the
   shared skill.
@@ -154,8 +155,8 @@ When updating a skill:
 1. Identify which parts are reusable workflow and which parts are project facts.
 2. Keep the reusable workflow in `SKILL.md`.
 3. Route project-specific decisions through `.agents/facts/`.
-4. Add a fact-capture section when the skill depends on project knowledge that
-   may be missing.
+4. Name the facts the skill needs in a few lines; leave capturing new ones to
+   `repo-setup`.
 5. Validate that the skill still makes sense in a different repository.
 
 The intended shape is simple: shared skills stay portable, project facts stay

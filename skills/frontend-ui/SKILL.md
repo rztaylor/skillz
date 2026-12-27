@@ -20,18 +20,10 @@ component library, styling system, state model, test tools, and API boundaries.
 
 ## Project Facts
 
-Before relying on project-specific UI behavior, read:
-
-1. `AGENTS.md`
-2. `.agents/facts/frontend-ui.md`
-3. `.agents/facts/product.md`, `.agents/facts/node.md`, and
-   `.agents/facts/testing.md`
-4. project-specific UI facts when present, such as
-   `.agents/facts/notebook-ui.md`, `.agents/facts/web-ui.md`,
-   `.agents/facts/design-system.md`, or other relevant `.agents/facts/*ui*.md`
-   and `.agents/facts/*frontend*.md` files
-5. repository structure, package files, scripts, frontend docs, test config,
-   and CI config when facts are missing
+Read `AGENTS.md`, then whichever of these cover the change:
+`.agents/facts/frontend-ui.md`, any other UI or design-system facts,
+`product.md`, `node.md`, and `testing.md`. If a needed policy is in neither
+the facts nor the repository, ask instead of inventing one.
 
 Use facts for durable project policy:
 
@@ -45,12 +37,6 @@ Use facts for durable project policy:
 - component-layer locations, dependency direction, design tokens, shared
   layouts, component variants, and reusable UI-state conventions
 - API boundary rules, including typed clients or generated clients
-
-If a UI, validation, dependency, or API-boundary fact is repeatedly useful,
-propose adding it to `.agents/facts/frontend-ui.md` or the relevant project UI
-fact. If safe implementation depends on durable policy that facts and repo
-evidence do not define, ask to run `repo-setup` or create the missing fact file
-before continuing.
 
 ## Reference Routing
 
@@ -70,6 +56,22 @@ test-runner behavior matters and local docs are insufficient, research official
 documentation only.
 Prefer primary sources such as framework, library, W3C/WHATWG/MDN, and test
 runner docs. Do not use secondary posts as authority for current APIs.
+
+## Small Changes
+
+A fix, wording change, visual tweak, or addition that follows an established
+pattern on one screen needs only this:
+
+1. Read the component and the shared pieces it already uses.
+2. Reuse the existing component, token, or helper for the change. If the same
+   markup or rule already exists elsewhere, say so instead of consolidating it.
+3. Cover the states the change affects, including keyboard and accessible
+   names for any control it touches.
+4. Run the relevant tests and look at the result in a browser at one desktop
+   and one narrow width, plus the other theme when colors change.
+
+Use the full workflow below for new screens or workflows, changes to shared
+components, or work across several screens.
 
 ## Workflow
 

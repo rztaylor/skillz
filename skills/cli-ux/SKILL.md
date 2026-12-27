@@ -5,19 +5,9 @@ description: 'Use when designing command names, startup flags, help text, prompt
 
 ## Project Facts
 
-Before relying on repo-specific CLI conventions or safety constraints, read:
-
-1. `AGENTS.md`
-2. `.agents/facts/cli-ux.md`
-3. `.agents/facts/cli.md`
-4. repository structure and scripts when facts are missing
-
-If a CLI UX fact is repeatedly useful, propose adding it to
-`.agents/facts/cli.md` or `.agents/facts/cli-ux.md`.
-
-If a CLI decision depends on durable docs, release, safety, or support policy
-and neither facts nor established repository structure define that policy, do
-not invent it. Ask to run `repo-setup` or create the relevant fact file first.
+Read `AGENTS.md`, then `.agents/facts/cli-ux.md` and `cli.md` when present. If
+a needed policy is in neither the facts nor the repository, ask instead of
+inventing one.
 
 When this skill is active:
 - choose command names that match common CLI conventions and user intent
@@ -53,7 +43,4 @@ When this skill is active:
   previews, and future machine-readable output
 - when a CLI UX decision changes user-facing command behavior, output
   contracts, safety prompts, or support boundaries, update the relevant docs
-  and add a curated changelog entry for notable user-facing, release, safety,
-  compatibility, packaging, support-policy, or validation changes when project
-  facts declare a changelog policy; otherwise state why no changelog update is
-  needed or why no changelog location is declared
+  and the changelog

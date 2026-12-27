@@ -19,6 +19,10 @@ Do not use it for unrelated maintenance or for ideation with no
 implementation request. Use `brainstorming` alone for pure option or scope
 design work, and use `pre-pr-review` at the PR readiness boundary.
 
+When the user started `ticket-run`, follow that skill instead of this one for
+the whole run, also in its subagents. Do not start it yourself: for several
+tickets without it, use this skill and mention that `ticket-run` exists.
+
 ## Where Work Lives
 
 - Flashheart holds day-to-day work: the ticket's scope, acceptance criteria,
@@ -39,23 +43,13 @@ index or briefs, do not extend them; offer the planning migration in
 
 ## Project Facts
 
-Before relying on project-specific scope, documentation, validation, release,
-or git policy, read:
-
-1. `AGENTS.md`, including any Flashheart section
-2. `.agents/facts/ticket-implementation.md` when present
-3. `.agents/facts/planning.md`, `.agents/facts/docs.md`,
-   `.agents/facts/testing.md`, and `.agents/facts/git.md`
-4. `.agents/facts/product.md`, `.agents/facts/architecture.md`,
-   `.agents/facts/release.md`, and language or platform facts when relevant
-5. the ticket with `get_ticket`, its workstream and `depends_on` tickets, any
-   linked plan, requirements or specifications, repository status, and current
-   implementation evidence
-
-If plan locations, decision-log locations, or validation expectations are
-absent from both facts and established repository structure, do not invent
-them. Ask to use `repo-setup` or create the missing facts before writing
-durable docs.
+Read `AGENTS.md`, including any Flashheart section, and the ticket with
+`get_ticket`, with its workstream, dependencies, and any linked plan or
+specification. Then read whichever of these cover the work:
+`.agents/facts/ticket-implementation.md`, `planning.md`, `docs.md`,
+`testing.md`, `git.md`, `product.md`, `architecture.md`, `release.md`, and
+language or platform facts. If a needed policy is in neither the facts nor the
+repository, ask instead of inventing one.
 
 ## Coordinated Skills
 
@@ -67,10 +61,9 @@ At the start, name the coordinated skills being used and read each selected
   the ticket to review
 - `adaptive-karpathy-guidelines` for work mode, assumptions, scope discipline,
   implementation completeness, and verification
-- `brainstorming` for the preflight, acceptance shape, dependencies,
-  deferrals, changed sequencing, or any unresolved product or architecture
-  decision; a direct implementation request counts as greenlight only for the
-  scope already established by project facts and the ticket
+- `brainstorming` only when the ticket leaves a product or architecture
+  decision open. A direct request to implement a ticket with clear criteria is
+  the greenlight for the scope the ticket describes; do not ask for it again
 - `safe-git-pr-workflow` for every repository-tracked change
 - `docs-maintainer` whenever the work changes durable docs, decisions, specs,
   the changelog, or an implementation plan
@@ -143,7 +136,8 @@ Before declaring the ticket complete:
    checks in a ticket note.
 2. Run the focused and broad validation declared by project facts. Skipped or
    blocked validation remains unfinished work and is never counted as passing.
-3. Review architecture and boundary documentation for every affected unit.
+3. Review architecture and boundary documentation for every unit whose
+   ownership changed.
 4. Move durable outcomes into the repository according to `docs-maintainer`:
    decisions to the decision log, behavior to specs and user or developer docs,
    user-facing impact to the changelog. Then delete the ticket's

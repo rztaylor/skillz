@@ -9,26 +9,12 @@ Use this skill for refactors that improve structure without changing behavior.
 
 ## Project Facts
 
-Before relying on repo-specific package ownership or boundaries, read:
-
-1. `AGENTS.md`
-2. `.agents/facts/structural-refactorer.md`
-3. `.agents/facts/architecture.md`, `.agents/facts/cli.md`,
-   `.agents/facts/frontend-ui.md` for browser or mobile UI refactors, and detected
-   language facts such as `.agents/facts/go.md` when relevant
-4. repository structure, package-manager files, and scripts when facts are
-   missing
-
-If an architecture, package-boundary, frontend, CLI, or language fact is
-repeatedly useful, propose adding it to the appropriate `.agents/facts/` file.
-
-If architecture, package-boundary, entrypoint, planning, or layout policy is
-missing from both facts and established repository structure, do not invent it.
-Ask to run `repo-setup` or create the relevant fact file first.
-
-Missing facts do not block the self-contained documentation defaults in
-`document-code-boundaries`; use them to document boundaries established by
-repository evidence or user direction, not to invent the boundaries themselves.
+Read `AGENTS.md`, then whichever of these cover the refactor:
+`.agents/facts/structural-refactorer.md`, `architecture.md`, `cli.md`,
+`frontend-ui.md`, and language facts such as `go.md`. If a needed policy is in
+neither the facts nor the repository, ask instead of inventing one. The
+defaults in `document-code-boundaries` apply without facts: use them to
+document boundaries, not to invent them.
 
 ## Core Directives
 

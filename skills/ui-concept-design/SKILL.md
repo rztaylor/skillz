@@ -31,9 +31,7 @@ Before proposing a direction, read:
    skill when available), adjacent screens, existing design
    tokens and components, and representative current screenshots when present
 
-Use repository evidence when facts are missing. If a durable visual or UX
-decision is repeatedly useful, propose capturing it in the relevant fact file.
-Do not invent missing product policy or let a generated concept override an
+Use repository evidence when facts are missing. Do not invent missing product policy or let a generated concept override an
 established product requirement.
 
 ## Activation Gate
@@ -103,8 +101,9 @@ change materially benefits from divergent visual exploration.
    temperature, corner radius, or amount of imagery are one design at three
    settings: replace the weakest brief and check again. At most one direction
    may evolve the current product structure; the others must reorganize it.
-5. **Generate the concepts.** Use the `imagegen` skill and its built-in
-   image-generation path to render each brief as its own preview-only image of
+5. **Generate the concepts.** Use the session's image-generation skill
+   (`codex-imagegen` in Claude Code, the built-in `imagegen` in Codex) to
+   render each brief as its own preview-only image of
    the same representative screen or workflow. Then look at the three results
    together. If two read as the same layout restyled, regenerate the weaker one
    from a sharpened brief before evaluating.

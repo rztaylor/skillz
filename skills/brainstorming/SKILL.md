@@ -2,29 +2,19 @@
 name: brainstorming
 description: >
   Use when brainstorming product direction, scope, architecture, UX,
-  dependency, naming, documentation, implementation scope, or before
-  implementing any workstream, large ticket, or large scoped feature. Uses
+  dependency, naming, documentation, or implementation scope, or before
+  implementing a workstream or large feature that has no approved ticket with
+  clear acceptance criteria. Uses
   repo-local project facts from AGENTS.md and .agents/facts/*.md and the
   Flashheart board when present.
 ---
 
 ## Project Facts
 
-Before relying on repo-specific direction or constraints, read:
-
-1. `AGENTS.md`
-2. `.agents/facts/brainstorming.md`
-3. `.agents/facts/product.md`, `.agents/facts/planning.md`, and
-   `.agents/facts/architecture.md` when relevant
-4. repository structure and scripts when facts are missing
-
-If a product, planning, or architecture fact is repeatedly useful, propose
-adding it to the appropriate `.agents/facts/` file.
-
-If a decision depends on durable product, planning, docs, release, or
-architecture policy and neither facts nor established repository structure
-define that policy, do not invent it. Ask to run `repo-setup` or create the
-relevant fact file first.
+Read `AGENTS.md`, then whichever of these cover the decision:
+`.agents/facts/brainstorming.md`, `product.md`, `planning.md`, and
+`architecture.md`. If a needed policy is in neither the facts nor the
+repository, ask instead of inventing one.
 
 When this skill is active:
 
@@ -41,7 +31,12 @@ When this skill is active:
   overlapping, duplicate, or dependent tickets and workstreams first
   (`list_tickets`, `board_context`); extend, depend on, or reject against
   them rather than adding work by chronology alone
-- before implementing any workstream, large ticket, or large scoped feature, restate
+- a ticket the user has approved, or directly asked to have implemented, with
+  clear acceptance criteria is already decided: do not run a scope gate or ask
+  for a greenlight again. Go back to the user only when the current code, a
+  dependency, or a safety boundary makes the ticket wrong or ambiguous, and ask
+  only about that point
+- before implementing any other workstream, large ticket, or large scoped feature, restate
   the goal, acceptance criteria, expected implementation scope, dependencies,
   likely deferrals, and what would be out of scope
 - for new or substantially changed multi-screen browser UI, include the
