@@ -31,8 +31,10 @@ Use this skill when the user asks for:
 Unless the user says "review only" or "do not create tickets", do both:
 
 1. Produce a ranked technical debt register in the response.
-2. Capture each `Track` finding as a Flashheart ticket through the `flashheart`
-   skill, following the Ticket Capture Rules below.
+2. Capture each `Track` finding ranked High or Medium as a Flashheart ticket
+   through the `flashheart` skill, following the Ticket Capture Rules below.
+   Low findings stay in the register and never become tickets unless the user
+   asks.
 
 The response is the register. Do not write debt registers, debt roadmap items,
 or debt briefs into repository files. When the Flashheart tools are
@@ -44,16 +46,10 @@ explicitly asks for fixes.
 
 ## Project Facts
 
-Before relying on repo-specific architecture, planning, or debt policy, read:
-
-1. `AGENTS.md`
-2. `.agents/facts/find-tech-debt.md`
-3. `.agents/facts/architecture.md`, `.agents/facts/planning.md`,
-   `.agents/facts/testing.md`, and `.agents/facts/frontend-ui.md` when relevant
-4. repository structure and scripts when facts are missing
-
-If a debt, architecture, or planning fact is repeatedly useful, propose adding
-it to the appropriate `.agents/facts/` file.
+Read `AGENTS.md`, then whichever of these cover the area:
+`.agents/facts/find-tech-debt.md`, `architecture.md`, `planning.md`,
+`testing.md`, and `frontend-ui.md`. Use repository structure and scripts where
+facts are missing.
 
 ## Evidence Rules
 
@@ -63,8 +59,9 @@ it to the appropriate `.agents/facts/` file.
   evidence easier to inspect.
 - Do not use line numbers in tickets. Line numbers drift and make the ticket
   stale.
-- Ticket text should use package names, file paths, exported/unexported routine
-  names, command names, and documentation or spec names.
+- A ticket's evidence (package names, file paths, exported/unexported
+  routine names, command names, and documentation or spec names) goes in its
+  Context, below a plain-language description; keep it out of the title.
 - Ground every finding in the current repo state. Do not invent debt from
   planned architecture unless current code or docs create the risk.
 
@@ -151,7 +148,8 @@ Rank each finding with:
 Also mark timing:
 
 - **Fix now**: small, low-risk, and directly blocking current work.
-- **Track**: meaningful cleanup that deserves a ticket.
+- **Track**: meaningful cleanup that deserves a ticket if it ranks High or
+  Medium.
 - **Watch**: real smell, but not enough evidence or payoff yet.
 
 ## Debt Register Format
@@ -177,20 +175,28 @@ Line numbers are fine in the response register but never in tickets.
 
 When capturing `Track` debt on the board:
 
+- Create tickets for High and Medium findings only, however many there are.
+  Do not raise a Low finding's rank to get it filed.
 - Search open tickets first (`list_tickets` with `text`, `type=refactor`, or a
   tag). Extend a matching ticket with a note instead of creating a duplicate.
-- Create one dedicated ticket per debt item rather than burying debt in
-  unrelated feature tickets.
+- Create one dedicated ticket per cause rather than burying debt in unrelated
+  feature tickets. When one cause shows up in several places, name them all in
+  that ticket.
 - Choose the type by what the fix is: `refactor` for structural or ownership
   cleanup, `test` for missing transition or boundary coverage, `bug` when the
   debt already produces wrong behavior (with a reproduction), and `docs` for
   missing or stale boundary documents.
-- Map severity to priority: High to `high`, Medium to `medium`, Low to `low`.
+- Map severity to priority: High to `high`, Medium to `medium`. A Low finding
+  the user asks to file gets `low`.
 - Create tickets in Backlog unless the user asks for them up next. Do not claim
   or start them.
 - Tag them `tech-debt` unless project facts declare another tag.
-- Use titles that make the ownership problem clear, for example
-  `Rules engine boundary cleanup` or `Filesystem safety contract cleanup`.
+- Write the title for someone who has not read the code: what a person would
+  notice or gain once the debt is paid, or, when nothing is visible, the risk
+  or cost in plain words. For example "Card and Runs tab can disagree about
+  why a session needs you" rather than "Derive the needs-you reason once on
+  the server", or "Adding a run state means editing three places" rather
+  than "Run state derivation cleanup". No package, routine or file names.
 - Group several findings that share one target shape into a workstream, and set
   `depends_on` only where one fix truly needs another first.
 - If a debt item is too vague, keep it in the response as `Watch` rather than
@@ -198,16 +204,28 @@ When capturing `Track` debt on the board:
 
 ## Ticket Writing Template
 
-Description:
+A ticket is read first by the person deciding what to work on, and only then
+by whoever implements it. Lead with plain words; keep the technical detail,
+which the implementer needs, below them.
+
+Description, for someone who has not read the code:
 
 ```markdown
-Goal: make <area> proper by <target architecture/ownership outcome>.
-
-Debt source: <package/routine names and why this is not proper yet>.
-Why it matters: <risk or cost>.
-Target shape: <brief durable design>.
-Scope: <what changes>; out of scope: <what does not>.
+Problem: <what goes wrong or gets harder, as someone experiences it>.
+Why it matters: <who it affects and what it costs: bugs, slower changes, risk>.
+Proposed change: <the fix in plain words>; out of scope: <what does not change>.
 ```
+
+Context (`create_ticket`'s `context`), for whoever implements it:
+
+```markdown
+Debt source: <package/routine names and why this is not proper yet>.
+Target shape: <brief durable design>.
+Scope: <packages, files and contracts that change>.
+```
+
+When `create_ticket` has no `context` input, end the description with the
+Context block under a `Technical notes:` line.
 
 Acceptance criteria are testable statements, such as "the rules engine is the
 only package that parses rule syntax" or "transition tests cover cancel and
@@ -237,4 +255,5 @@ Summarize:
 - tickets and workstreams created or extended, by id
 - files changed
 - validation performed
+- Low findings left in the register without a ticket
 - anything intentionally left as `Watch`
