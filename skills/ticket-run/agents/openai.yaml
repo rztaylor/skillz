@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ticket Run"
+  short_description: "Work through a list of tickets in batches"
+  default_prompt: "Use $ticket-run to work through these tickets: "
+policy:
+  allow_implicit_invocation: false
