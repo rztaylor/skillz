@@ -87,8 +87,8 @@ belong here?" quickly.
 3. Create the boundary document with every new architectural unit.
 4. Update all affected boundary documents when responsibilities, exclusions,
    dependencies, or ownership move.
-5. Compare each touched document against the implementation. Resolve vague,
-   stale, contradictory, duplicated, or overgrown descriptions.
+5. When a change alters what a unit owns, compare its document with the
+   implementation and correct it. Otherwise leave its wording alone.
 
 For Go repositories or Go components, read and apply `references/go.md`.
 For Kotlin Multiplatform mobile applications, Android applications, iOS
@@ -97,18 +97,17 @@ applications, or Compose Multiplatform components, read and apply
 
 ## Adoption And Review
 
-Apply the requirement immediately to new repositories, new units, and touched
-units. Treat missing documents in untouched legacy units as migration debt;
-do not expand an unrelated change into a repository-wide backfill unless the
-user asks for standardization.
+Apply the requirement to new units and to units whose responsibility,
+exclusions, or dependencies the change alters. An existing unit without a
+document is migration debt, even when the change edits code inside it: a small
+fix should not have to work out and write down the ownership of everything it
+touches. Backfill only when the user asks for it or project facts require it.
 
-When implementing changes, add or repair required documents within the touched
-scope. When reviewing only, report findings without editing. Classify:
+When reviewing only, report findings without editing. Classify:
 
 - a new unit without its document as blocking
 - moved responsibility without corresponding document updates as blocking
-- a document that contradicts implementation as blocking
-- a touched legacy unit without its required document as blocking unless it has
-  an explicit exemption
-- missing documents in untouched legacy units as non-blocking migration debt
+- a document that the change makes untrue as blocking
+- an existing unit without a document, whose ownership did not change, as
+  non-blocking migration debt; mention it at most once and do not ticket it
 - minor verbosity that does not obscure ownership as non-blocking cleanup

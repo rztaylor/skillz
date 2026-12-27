@@ -7,28 +7,14 @@ description: Use when adding or updating project docs, specs, decisions, impleme
 
 ## Project Facts
 
-Before relying on repo-specific documentation paths or policy, read:
+Read `AGENTS.md`, then whichever of these cover the task:
+`.agents/facts/docs-maintainer.md`, `docs.md`, `architecture.md`,
+`release.md`, and `planning.md`.
 
-1. `AGENTS.md`
-2. `.agents/facts/docs-maintainer.md`
-3. `.agents/facts/architecture.md`, `.agents/facts/docs.md`,
-   `.agents/facts/release.md`, and `.agents/facts/planning.md` when relevant
-4. repository structure and scripts when facts are missing
-
-If a docs, release, or planning fact is repeatedly useful, propose adding it to
-the appropriate `.agents/facts/` file.
-
-If a documentation, plan, changelog, release, or decision-log location is
-missing from both facts and established repository structure, do not invent
-it. Ask to run `repo-setup` or create the relevant fact file first.
-
-This location gate does not block the self-contained canonical code-boundary
-defaults in `document-code-boundaries`; those files live with the code units
-they document rather than in a project documentation tree.
-
-Do not assume default locations for user docs, developer docs, specs, plans,
-release governance, decision logs, or changelogs. Use the locations and
-policies declared in project facts or already established by the repository.
+Use the locations and policies declared there or already established by the
+repository; do not assume defaults. If a location is in neither, ask instead
+of creating one. Boundary documents are the exception: they follow the
+defaults in `document-code-boundaries` and live beside the code they describe.
 
 ## What Belongs In The Repository
 
@@ -69,10 +55,9 @@ them; offer the planning migration in `repo-setup`.
   architecture, compatibility, or keep/reject decision, record it in the
   declared decision log; the board is not in git, so rationale that only lives
   on a ticket is lost to other checkouts, CI, and collaborators
-- add a curated changelog entry for notable user-facing, release, safety,
-  compatibility, packaging, support-policy, or validation changes when project
-  facts declare a changelog policy; otherwise state why no changelog update is
-  needed or why no changelog location is declared
+- when the project keeps a changelog, add a curated entry for notable
+  user-facing, release, safety, compatibility, packaging, support-policy, or
+  validation changes
 - user docs should show friendly default examples that lead with outcomes,
   recovery paths, and next actions; keep low-level internals in
   inspection/detail docs unless they are the user's immediate decision point
@@ -103,8 +88,8 @@ files. They never go into Flashheart.
 
 ## Planning Docs Housekeeping
 
-Housekeeping is part of ordinary documentation maintenance, not a separate
-someday cleanup bucket:
+Keep the docs a change touches in this state. A sweep of the whole repository
+is its own task, done when the user asks for it:
 
 - keep `.agents/facts/` present-tense and policy-oriented; do not store project
   history, completed migration notes, stale branch strategy, task lists, or
@@ -113,7 +98,10 @@ someday cleanup bucket:
   release-impact summaries into the changelog, specs, decisions, release
   governance, or user/developer docs as appropriate
 - delete completed or stale implementation plans as described above
-- before finishing a PR or docs-maintenance pass, search docs and facts for
+- before finishing a PR, search docs and facts for the names, commands,
+  behavior, and gates that this change altered, and correct what it made
+  untrue; mention other stale content instead of fixing it
+- when the user asks for a docs-maintenance pass, search all docs and facts for
   stale branch names, completed implementation history, task or bug lists that
   belong on the board, obsolete command names, superseded architecture, and old
   validation gates

@@ -12,20 +12,15 @@ description: >
 
 ## Project Facts
 
-Before relying on repo-specific layout or workflow policy, read:
+Read `AGENTS.md`, then whichever of these cover the task:
+`.agents/facts/repo-setup.md`, `architecture.md`, `docs.md`, `planning.md`,
+`release.md`, `frontend-ui.md`, and language facts such as `go.md`. Use
+repository structure, package-manager files, and scripts where facts are
+missing.
 
-1. `AGENTS.md`
-2. `.agents/facts/repo-setup.md`
-3. `.agents/facts/architecture.md`, `.agents/facts/docs.md`,
-   `.agents/facts/planning.md`, `.agents/facts/release.md`,
-   `.agents/facts/frontend-ui.md` for frontend
-   foundations, and detected language facts such as `.agents/facts/go.md` when
-   relevant
-4. repository structure, package-manager files, and scripts when facts are
-   missing
-
-If a setup, layout, language, docs, or release fact is repeatedly useful,
-propose adding it to the appropriate `.agents/facts/` file.
+This skill owns creating and extending facts. When the same project detail
+keeps having to be rediscovered, propose adding it to the matching
+`.agents/facts/` file.
 
 When this skill is active:
 - classify the repository before changing durable structure:
@@ -94,10 +89,8 @@ When this skill is active:
   stack supports reliable enforcement; record the commands and scope in facts
 - update the coding-standards document declared in project facts when
   foundational tooling or required checks change
-- add a curated changelog entry for notable foundational, release, safety,
-  compatibility, packaging, support-policy, or validation changes when project
-  facts declare a changelog policy; otherwise state why no changelog update is
-  needed or why no changelog location is declared
+- update the changelog for notable foundational changes when the project keeps
+  one
 - update the release-governance document declared in project facts when
   foundational workflow, validation, packaging, versioning, release, or support
   policy changes alter release governance

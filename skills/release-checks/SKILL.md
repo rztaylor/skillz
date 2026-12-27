@@ -146,11 +146,10 @@ release gate.
 
 For release candidates, packaging readiness, or publish-path changes:
 
-- read and apply `find-tech-debt`
-- read and apply `structural-refactorer` when the release surface includes code,
-  scripts, generated assets, package boundaries, API contracts, or UI behavior
-- confirm there are no unresolved release-relevant `Fix now` or equivalent
-  findings
+- do not repeat code review or debt audits here; merged work already passed its
+  own review
+- confirm there are no unresolved release-relevant blocking findings, using
+  open pull requests and the high-priority bugs listed above
 - confirm fixtures, logs, docs, generated artifacts, examples, committed config,
   and release notes do not expose secrets or private data
 - verify destructive or compatibility-breaking behavior is documented and

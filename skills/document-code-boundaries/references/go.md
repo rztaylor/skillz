@@ -5,7 +5,8 @@ contains Go packages.
 
 ## Required File
 
-Every hand-written Go package must contain `doc.go`. This includes `package
+Every new hand-written Go package must contain `doc.go`; for existing packages
+see the workflow below. This includes `package
 main` unless project facts explicitly exempt a trivial generated entrypoint.
 
 The file must:
@@ -46,7 +47,8 @@ collection of symbol comments.
 - Read candidate owner packages' `doc.go` files before placing or moving
   behavior or tests.
 - Create `doc.go` in the same change as a new package.
-- Add `doc.go` when touching an undocumented hand-written package.
+- Add `doc.go` to an existing undocumented package when the change alters what
+  it owns, or when project facts or checks require it.
 - Update every affected `doc.go` when ownership, exclusions, or dependency
   direction changes.
 - Treat missing, stale, contradictory, vague, or oversized `doc.go` files using
