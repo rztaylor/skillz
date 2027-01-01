@@ -68,7 +68,8 @@ run them from the skill folder against a project.
 2. Put new logic in the pure core first, with tests (`node --test` runs TypeScript directly on
    recent Node).
 3. Wire it into Obsidian: register everything through the plugin so `onunload` cleans it up.
-4. `npm test`, `npm run build` (typecheck plus bundle), the Obsidian lint script.
+4. `npm test`, `npm run build` (typecheck plus bundle), the Obsidian lint script: `make check` and
+   `make lint` where the project follows the `makefile` skill.
 5. Build into the test vault, reload, check light and dark at desktop and narrow widths, in Reading
    view and Live Preview, and in a popout window if the feature touches the DOM.
 6. Update the user guide, spec, changelog (`Unreleased`) and README in the same change as
