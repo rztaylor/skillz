@@ -66,6 +66,8 @@ When this skill is active:
   filenames, exemptions, size limits, and validation commands in
   `.agents/facts/architecture.md`; do not require facts merely to use the
   shared defaults
+- give the repository the standard `make` commands with the `makefile` skill, and have
+  CI run `make check`
 - add or update helper scripts in `scripts/` when repeated validation or release
   commands become part of the workflow
 - when creating or changing release foundations, write the release facts that
